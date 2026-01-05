@@ -1,0 +1,98 @@
+{% extends 'lms/base.html' %}
+
+{% block title %}Student Dashboard - LMS{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">Student Dashboard</h1>
+</div>
+
+<!-- Statistics Cards -->
+<div class="bg-white p-6 rounded-lg shadow mb-8">
+    <h3 class="text-sm font-medium text-gray-500 mb-2">Enrolled Courses</h3>
+    <p class="text-3xl font-bold text-blue-600">{{ stats.enrolled_courses }}</p>
+</div>
+
+<!-- Quick Actions -->
+<div class="bg-white p-6 rounded-lg shadow mb-8">
+    <h2 class="text-xl font-bold text-gray-900 mb-4">Quick Actions</h2>
+    <div class="grid md:grid-cols-3 gap-4">
+        <a href="{% url 'course_catalog' %}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 text-center">
+            Browse Courses
+        </a>
+        <a href="{% url 'student_my_courses' %}" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 text-center">
+            My Courses
+        </a>
+        <a href="{% url 'student_grades' %}" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 text-center">
+            My Grades
+        </a>
+    </div>
+</div>
+
+<!-- Upcoming Assignments -->
+<div class="bg-white p-6 rounded-lg shadow mb-8">
+    <h2 class="text-xl font-bold text-gray-900 mb-4">Upcoming Assignment Deadlines</h2>
+    {% if upcoming_assignments %}
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Course</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Assignment</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Due Date</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% for assignment in upcoming_assignments %}
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap">{{ assignment.course.code }}</td>
+                        <td class="px-6 py-4">{{ assignment.title }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">{{ assignment.due_date|date:"M d, Y H:i" }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <a href="{% url 'student_assignment_list' assignment.course.id %}" class="text-blue-600 hover:text-blue-800">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-gray-500">No upcoming assignments.</p>
+    {% endif %}
+</div>
+
+<!-- Recent Grades -->
+<div class="bg-white p-6 rounded-lg shadow">
+    <h2 class="text-xl font-bold text-gray-900 mb-4">Recently Graded Submissions</h2>
+    {% if recent_grades %}
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Course</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Assignment</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Grade</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Submitted</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% for submission in recent_grades %}
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap">{{ submission.assignment.course.code }}</td>
+                        <td class="px-6 py-4">{{ submission.assignment.title }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 py-1 text-xs rounded bg-green-100 text-green-800">{{ submission.grade }}/100</span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">{{ submission.submitted_at|date:"M d, Y" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-gray-500">No graded submissions yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
+

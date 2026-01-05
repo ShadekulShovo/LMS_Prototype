@@ -1,0 +1,51 @@
+{% extends 'lms/base.html' %}
+
+{% block title %}My Grades - Student{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">My Grades</h1>
+</div>
+
+<div class="bg-white rounded-lg shadow overflow-hidden">
+    <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+            <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Course</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Assignment</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Submitted</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Grade</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Feedback</th>
+            </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+            {% for submission in submissions %}
+            <tr>
+                <td class="px-6 py-4 whitespace-nowrap">{{ submission.assignment.course.code }}</td>
+                <td class="px-6 py-4">{{ submission.assignment.title }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{ submission.submitted_at|date:"M d, Y" }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    {% if submission.grade is not None %}
+                        <span class="px-2 py-1 text-xs rounded bg-green-100 text-green-800">{{ submission.grade }}/100</span>
+                    {% else %}
+                        <span class="text-gray-400">Not graded</span>
+                    {% endif %}
+                </td>
+                <td class="px-6 py-4">
+                    {% if submission.feedback %}
+                        <p class="text-sm text-gray-600">{{ submission.feedback|truncatewords:20 }}</p>
+                    {% else %}
+                        <span class="text-gray-400">No feedback yet</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="px-6 py-4 text-center text-gray-500">No submissions yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+

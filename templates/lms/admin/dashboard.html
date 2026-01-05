@@ -1,0 +1,46 @@
+{% extends 'lms/base.html' %}
+
+{% block title %}Admin Dashboard - LMS{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
+</div>
+
+<!-- Statistics Cards -->
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white p-6 rounded-lg shadow">
+        <h3 class="text-sm font-medium text-gray-500 mb-2">Total Teachers</h3>
+        <p class="text-3xl font-bold text-blue-600">{{ stats.total_teachers }}</p>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow">
+        <h3 class="text-sm font-medium text-gray-500 mb-2">Total Students</h3>
+        <p class="text-3xl font-bold text-green-600">{{ stats.total_students }}</p>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow">
+        <h3 class="text-sm font-medium text-gray-500 mb-2">Total Courses</h3>
+        <p class="text-3xl font-bold text-purple-600">{{ stats.total_courses }}</p>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow">
+        <h3 class="text-sm font-medium text-gray-500 mb-2">Pending Approvals</h3>
+        <p class="text-3xl font-bold text-red-600">{{ stats.pending_approvals }}</p>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="bg-white p-6 rounded-lg shadow">
+    <h2 class="text-xl font-bold text-gray-900 mb-4">Quick Actions</h2>
+    <div class="grid md:grid-cols-3 gap-4">
+        <a href="{% url 'admin_user_list' %}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 text-center">
+            Manage Users
+        </a>
+        <a href="{% url 'admin_pending_users' %}" class="bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700 text-center">
+            Pending Approvals
+        </a>
+        <a href="{% url 'admin_course_list' %}" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 text-center">
+            View All Courses
+        </a>
+    </div>
+</div>
+{% endblock %}
+

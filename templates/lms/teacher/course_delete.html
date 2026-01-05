@@ -1,0 +1,27 @@
+{% extends 'lms/base.html' %}
+
+{% block title %}Delete Course - Teacher{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">Delete Course</h1>
+</div>
+
+<div class="max-w-2xl bg-white p-6 rounded-lg shadow">
+    <p class="text-lg mb-4">Are you sure you want to delete the course <strong>{{ course.code }} - {{ course.title }}</strong>?</p>
+    <p class="text-red-600 mb-6">This action cannot be undone. All assignments and enrollments will be affected.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <div class="flex space-x-4">
+            <button type="submit" onclick="return confirm('Are you absolutely sure?')" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+                Yes, Delete
+            </button>
+            <a href="{% url 'teacher_course_list' %}" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+

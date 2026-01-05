@@ -1,0 +1,48 @@
+{% extends 'lms/base.html' %}
+
+{% block title %}My Profile - Student{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex justify-between items-center">
+    <h1 class="text-3xl font-bold text-gray-900">My Profile</h1>
+    <a href="{% url 'student_profile_update' %}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Edit Profile</a>
+</div>
+
+<div class="bg-white p-6 rounded-lg shadow">
+    <div class="grid md:grid-cols-2 gap-6">
+        <div>
+            <h3 class="text-sm font-medium text-gray-500 mb-2">Full Name</h3>
+            <p class="text-lg">{{ profile.full_name }}</p>
+        </div>
+        <div>
+            <h3 class="text-sm font-medium text-gray-500 mb-2">Student ID</h3>
+            <p class="text-lg">{{ profile.student_id|default:"Not set" }}</p>
+        </div>
+        <div>
+            <h3 class="text-sm font-medium text-gray-500 mb-2">Department</h3>
+            <p class="text-lg">{{ profile.department|default:"Not set" }}</p>
+        </div>
+        <div>
+            <h3 class="text-sm font-medium text-gray-500 mb-2">Username</h3>
+            <p class="text-lg">{{ profile.user.username }}</p>
+        </div>
+        <div>
+            <h3 class="text-sm font-medium text-gray-500 mb-2">Email</h3>
+            <p class="text-lg">{{ profile.user.email }}</p>
+        </div>
+        {% if profile.photo %}
+        <div>
+            <h3 class="text-sm font-medium text-gray-500 mb-2">Photo</h3>
+            <img src="{{ profile.photo.url }}" alt="Profile Photo" class="w-32 h-32 rounded-full object-cover">
+        </div>
+        {% endif %}
+    </div>
+    {% if profile.bio %}
+    <div class="mt-6">
+        <h3 class="text-sm font-medium text-gray-500 mb-2">Bio</h3>
+        <p class="text-lg">{{ profile.bio }}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+

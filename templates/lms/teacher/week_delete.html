@@ -1,0 +1,49 @@
+{% extends 'lms/base.html' %}
+
+{% block title %}Delete Week - LMS{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+  <div class="max-w-md mx-auto bg-white rounded-lg shadow-md p-6">
+    <h1 class="text-2xl font-bold mb-6 text-red-600">Delete Week?</h1>
+
+    <div class="mb-6 p-4 bg-red-50 border-l-4 border-red-500 rounded">
+      <p class="text-gray-700 mb-2">
+        <strong>Course:</strong> {{ course.code }} - {{ course.title }}
+      </p>
+      <p class="text-gray-700">
+        <strong>Week:</strong> Week {{ week.week_number }}: {{ week.title }}
+      </p>
+    </div>
+
+    <div class="mb-6 p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded">
+      <p class="text-yellow-800 font-medium">
+        ⚠️ Warning: This action cannot be undone!
+      </p>
+      <p class="text-gray-600 mt-2 text-sm">
+        All assignments associated with this week will lose their week
+        assignment.
+      </p>
+    </div>
+
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+
+      <div class="flex gap-3">
+        <button
+          type="submit"
+          class="flex-1 bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-md transition"
+        >
+          Delete Week
+        </button>
+        
+         <a href="{% url 'teacher_course_weeks' course.id %}"
+          class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-medium py-2 px-4 rounded-md text-center transition inline-block"
+        >
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'lms/base.html' %}
+
+{% block title %}Course Catalog - Student{%endblock %} 
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+  <div class="mb-6 flex justify-between items-center">
+    <h1 class="text-3xl font-bold text-gray-900">Course Catalog</h1>
+    <a
+      href="{% url 'student_my_courses' %}"
+      class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md transition"
+      >My Courses</a
+    >
+  </div>
+
+  {% if messages %}
+  <div class="mb-4">
+    {% for message in messages %}
+    <div
+      class="alert p-3 rounded mb-2 {% if 'error' in message.tags %}bg-red-100 text-red-800{% elif 'success' in message.tags %}bg-green-100 text-green-800{% else %}bg-blue-100 text-blue-800{% endif %}"
+    >
+      {{ message }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %} {% if courses %}
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for course in courses %}
+    <div
+      class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition border-t-4 {% if course.is_password_protected %}border-orange-500{% else %}border-blue-500{% endif %}"
+    >
+      <div class="flex justify-between items-start mb-3">
+        <div>
+          <h3 class="text-xl font-bold text-gray-900">{{ course.code }}</h3>
+          <h4 class="text-sm text-gray-600 mt-1">{{ course.title }}</h4>
+        </div>
+        {% if course.id in enrolled_course_ids %}
+        <span
+          class="px-2 py-1 text-xs font-bold rounded bg-green-100 text-green-800"
+          >✓ Enrolled</span
+        >
+        {% elif course.is_password_protected %}
+        <span
+          class="px-2 py-1 text-xs font-bold rounded bg-orange-100 text-orange-800"
+          >🔒 Protected</span
+        >
+        {% endif %}
+      </div>
+
+      <p class="text-sm text-gray-700 mb-4 line-clamp-3">
+        {{ course.description }}
+      </p>
+
+      <div class="space-y-2 text-sm text-gray-600 mb-4 pb-4 border-b">
+        <div>
+          <strong>Teacher:</strong> 
+          {{course.teacher.profile.full_name|default:course.teacher.username }}
+        </div>
+        <div>
+          <strong>Students:</strong> {{ course.enrollment_count }} enrolled
+        </div>
+        {% if course.is_password_protected %}
+        <div class="text-orange-700">
+          <strong>🔐 Password Protected</strong>
+        </div>
+        {% endif %}
+      </div>
+
+      {% if course.id not in enrolled_course_ids %}
+      <a
+        href="{% url 'student_enroll_course' course.id %}"
+        class="block w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md text-center transition"
+      >
+        {% if course.is_password_protected %}🔐 Enroll with Password{% else %}Enroll Now{% endif %}
+      </a>
+      {% else %}
+      <a href="{% url 'student_assignment_list' course.id %}"
+        class="block w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-md text-center transition"
+      >
+        View Course
+      </a>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="text-center py-12">
+    <p class="text-lg text-gray-600">No courses available at this time.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

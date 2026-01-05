@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LMS - Learning Management System{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="{% url 'home' %}" class="text-xl font-bold">LMS</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    {% if user.is_authenticated %}
+                        <span class="text-sm">Welcome, {{ user.username }}</span>
+                        {% if user.role == 'ADMIN' %}
+                            <a href="{% url 'admin_dashboard' %}" class="px-3 py-2 rounded hover:bg-blue-700">Admin Panel</a>
+                        {% elif user.role == 'TEACHER' %}
+                            <a href="{% url 'teacher_dashboard' %}" class="px-3 py-2 rounded hover:bg-blue-700">Teacher Dashboard</a>
+                        {% elif user.role == 'STUDENT' %}
+                            <a href="{% url 'student_dashboard' %}" class="px-3 py-2 rounded hover:bg-blue-700">Student Dashboard</a>
+                        {% endif %}
+                        <a href="{% url 'logout' %}" class="px-3 py-2 rounded hover:bg-blue-700">Logout</a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="px-3 py-2 rounded hover:bg-blue-700">Login</a>
+                        <a href="{% url 'register' %}" class="px-3 py-2 rounded hover:bg-blue-700">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} mb-4 p-4 rounded {% if message.tags == 'error' %}bg-red-100 text-red-700{% elif message.tags == 'success' %}bg-green-100 text-green-700{% elif message.tags == 'warning' %}bg-yellow-100 text-yellow-700{% else %}bg-blue-100 text-blue-700{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Learning Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Simple JavaScript for confirmations -->
+    <script>
+        function confirmDelete(message) {
+            return confirm(message || 'Are you sure you want to delete this?');
+        }
+    </script>
+</body>
+</html>
+
